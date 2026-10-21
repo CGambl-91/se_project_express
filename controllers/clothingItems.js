@@ -37,40 +37,6 @@ const createClothingItem = (req, res) => {
     });
 };
 
-const updateClothingItem = (req, res) => {
-  const { itemId } = req.params;
-  const { imageUrl } = req.body;
-
-  ClothingItem.findByIdAndUpdate(
-    itemId,
-    { $set: { imageUrl } },
-    { new: true, runValidators: true }
-  )
-    .orFail()
-    .then((clothingItem) => res.status(200).send(clothingItem))
-    .catch((err) => {
-      console.error(err);
-      if (err.name === "ValidationError") {
-        return res
-          .status(BAD_REQUEST)
-          .send({ message: "Invalid clothing item data" });
-      }
-      if (err.name === "DocumentNotFoundError") {
-        return res.status(NOT_FOUND).send({
-          message: "Clothing item not found",
-        });
-      }
-      if (err.name === "CastError") {
-        return res.status(BAD_REQUEST).send({
-          message: "Invalid clothing item data",
-        });
-      }
-      return res
-        .status(INTERNAL_SERVER_ERROR)
-        .send({ message: "An error has occurred on the server." });
-    });
-};
-
 const deleteClothingItem = (req, res) => {
   const { itemId } = req.params;
 
@@ -150,7 +116,6 @@ const dislikeClothingItem = (req, res) => {
 module.exports = {
   getClothingItems,
   createClothingItem,
-  updateClothingItem,
   deleteClothingItem,
   likeClothingItem,
   dislikeClothingItem,

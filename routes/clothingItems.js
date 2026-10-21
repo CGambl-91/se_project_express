@@ -2,7 +2,6 @@ const router = require("express").Router();
 const {
   getClothingItems,
   createClothingItem,
-  updateClothingItem,
   deleteClothingItem,
   likeClothingItem,
   dislikeClothingItem,
@@ -11,8 +10,6 @@ const {
 router.get("/", getClothingItems);
 
 router.post("/", createClothingItem);
-
-router.put("/:itemId", updateClothingItem);
 
 router.delete("/:itemId", deleteClothingItem);
 

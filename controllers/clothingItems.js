@@ -7,7 +7,7 @@ const {
 
 const getClothingItems = (req, res) => {
   ClothingItem.find({})
-    .then((clothingItems) => res.status(200).send(clothingItems))
+    .then((clothingItems) => res.send(clothingItems))
     .catch((err) => {
       console.error(err);
       return res
@@ -42,7 +42,7 @@ const deleteClothingItem = (req, res) => {
 
   ClothingItem.findByIdAndDelete(itemId)
     .orFail()
-    .then((clothingItem) => res.status(200).send(clothingItem))
+    .then((clothingItem) => res.send(clothingItem))
     .catch((err) => {
       console.error(err);
       if (err.name === "DocumentNotFoundError") {
@@ -68,7 +68,7 @@ const likeClothingItem = (req, res) => {
     { new: true }
   )
     .orFail()
-    .then((clothingItem) => res.status(200).send(clothingItem))
+    .then((clothingItem) => res.send(clothingItem))
     .catch((err) => {
       console.error(err);
       if (err.name === "DocumentNotFoundError") {
@@ -94,7 +94,7 @@ const dislikeClothingItem = (req, res) => {
     { new: true }
   )
     .orFail()
-    .then((clothingItem) => res.status(200).send(clothingItem))
+    .then((clothingItem) => res.send(clothingItem))
     .catch((err) => {
       console.error(err);
       if (err.name === "DocumentNotFoundError") {

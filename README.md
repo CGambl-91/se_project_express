@@ -1,16 +1,12 @@
-# WTWR (What to Wear?): Back End
+# WTWR (What to Wear?): Back-End Authentication & Authorization
 
 The back-end project is focused on creating a server for the WTWR application. You’ll gain a deeper understanding of how to work with databases, set up security and testing, and deploy web applications on a remote machine. The eventual goal is to create a server with an API and user authorization.
 
 ## Running the Project
 
-`npm run start` — to launch the server
-
 `npm run dev` — to launch the server with the hot reload feature
 
-### Testing
-
-Before committing your code, make sure you edit the file `sprint.txt` in the root folder. The file `sprint.txt` should contain the number of the sprint you're currently working on. For ex. 12
+`npm run lint` - to check for consistent code, syntax errors, and bugs
 
 ## Technologies Used
 
@@ -22,13 +18,12 @@ Before committing your code, make sure you edit the file `sprint.txt` in the roo
 - ESLint — JavaScript code quality
 - Prettier — Code formatting
 
-## API Endpoints
-
 ### Users
 
-- GET /users
-- GET /users/:userId
-- POST /users
+- POST /signup
+- POST /signin
+- GET /users/me
+- PATCH /users/me
 
 ### Clothing Items
 
@@ -37,3 +32,8 @@ Before committing your code, make sure you edit the file `sprint.txt` in the roo
 - DELETE /items/:id
 - PUT /items/:id/likes
 - DELETE /items/:id/likes
+
+## Project Pitch Videos
+
+Check out [this video] (https://www.loom.com/share/ad3a53f83d684918bf14d6ce79b703ba), where I describe my project
+and some challenges I faced while building it:

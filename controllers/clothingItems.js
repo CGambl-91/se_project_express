@@ -3,6 +3,7 @@ const {
   INTERNAL_SERVER_ERROR,
   BAD_REQUEST,
   NOT_FOUND,
+  FORBIDDEN,
 } = require("../utils/errors");
 
 const getClothingItems = (req, res) => {
@@ -39,10 +40,22 @@ const createClothingItem = (req, res) => {
 
 const deleteClothingItem = (req, res) => {
   const { itemId } = req.params;
+  const ownerId = req.user._id;
 
-  ClothingItem.findByIdAndDelete(itemId)
+  ClothingItem.findById(itemId)
     .orFail()
-    .then((clothingItem) => res.send(clothingItem))
+    .then((clothingItem) => {
+      if (clothingItem.owner.equals(ownerId)) {
+        return clothingItem
+          .deleteOne()
+          .then(() =>
+            res
+              .status(200)
+              .json({ message: "Clothing item deleted successfully" })
+          );
+      }
+      return res.status(FORBIDDEN).send({ message: "Id mismatch" });
+    })
     .catch((err) => {
       console.error(err);
       if (err.name === "DocumentNotFoundError") {

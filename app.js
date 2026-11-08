@@ -1,5 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
+const cors = require("cors");
+
 const indexRouter = require("./routes/index");
 
 const { PORT = 3001 } = process.env;
@@ -13,12 +15,7 @@ mongoose
   .catch(console.error);
 
 app.use(express.json());
-app.use((req, res, next) => {
-  req.user = {
-    _id: "6ad6ee76dfe8bfebba2f6bbb",
-  };
-  next();
-});
+app.use(cors());
 
 app.use("/", indexRouter);
 

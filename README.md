@@ -35,5 +35,5 @@ The back-end project is focused on creating a server for the WTWR application. Y
 
 ## Project Pitch Videos
 
-Check out [this video] (https://www.loom.com/share/ad3a53f83d684918bf14d6ce79b703ba), where I describe my project
+Check out [this video](https://www.loom.com/share/ad3a53f83d684918bf14d6ce79b703ba), where I describe my project
 and some challenges I faced while building it:

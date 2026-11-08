@@ -33,7 +33,7 @@ userSchema.statics.findUserByCredentials = function findUserByCredentials(
   password
 ) {
   if (!email || !password) {
-    return Promise.reject(new Error("Password and email required"));
+    return Promise.reject(new Error("Email and password required"));
   }
   return this.findOne({ email })
     .select("+password")

@@ -10,17 +10,6 @@ const {
 } = require("../utils/errors");
 const { JWT_SECRET } = require("../utils/config");
 
-const getUsers = (req, res) => {
-  User.find({})
-    .then((users) => res.send(users))
-    .catch((err) => {
-      console.error(err);
-      return res
-        .status(INTERNAL_SERVER_ERROR)
-        .send({ message: "An error has occurred on the server." });
-    });
-};
-
 const getCurrentUser = (req, res) => {
   const { _id } = req.user;
   User.findById(_id)
@@ -44,6 +33,12 @@ const getCurrentUser = (req, res) => {
 
 const createUser = (req, res) => {
   const { name, avatar, email, password } = req.body;
+
+  if (!email || !password) {
+    return res
+      .status(BAD_REQUEST)
+      .send({ message: "Email and password required" });
+  }
 
   bcrypt
     .hash(password, 10)
@@ -106,10 +101,10 @@ const login = (req, res) => {
     })
     .catch((err) => {
       console.error(err);
-      if (err.message === "Password and email required") {
+      if (err.message === "Email and password required") {
         return res
           .status(BAD_REQUEST)
-          .send({ message: "Password and email required" });
+          .send({ message: "Email and password required" });
       }
       if (err.message === "Incorrect password or email") {
         return res
@@ -123,7 +118,6 @@ const login = (req, res) => {
 };
 
 module.exports = {
-  getUsers,
   createUser,
   getCurrentUser,
   updateCurrentUser,

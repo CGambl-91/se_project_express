@@ -40,7 +40,7 @@ const createUser = (req, res) => {
       .send({ message: "Email and password required" });
   }
 
-  bcrypt
+  return bcrypt
     .hash(password, 10)
     .then((hash) => User.create({ name, avatar, email, password: hash }))
     .then((user) => {
@@ -92,6 +92,12 @@ const updateCurrentUser = (req, res) => {
 const login = (req, res) => {
   const { email, password } = req.body;
 
+  if (!email || !password) {
+    return res
+      .status(BAD_REQUEST)
+      .send({ message: "Email and password required" });
+  }
+
   return User.findUserByCredentials(email, password)
     .then((user) => {
       const token = jwt.sign({ _id: user._id }, JWT_SECRET, {
@@ -101,11 +107,6 @@ const login = (req, res) => {
     })
     .catch((err) => {
       console.error(err);
-      if (err.message === "Email and password required") {
-        return res
-          .status(BAD_REQUEST)
-          .send({ message: "Email and password required" });
-      }
       if (err.message === "Incorrect password or email") {
         return res
           .status(UNAUTHORIZED)

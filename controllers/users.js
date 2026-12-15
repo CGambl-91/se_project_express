@@ -32,7 +32,7 @@ const getCurrentUser = (req, res) => {
 };
 
 const createUser = (req, res) => {
-  const { name, avatar, email, password } = req.body;
+  const { name, avatarUrl, email, password } = req.body;
 
   if (!email || !password) {
     return res
@@ -42,7 +42,7 @@ const createUser = (req, res) => {
 
   return bcrypt
     .hash(password, 10)
-    .then((hash) => User.create({ name, avatar, email, password: hash }))
+    .then((hash) => User.create({ name, avatarUrl, email, password: hash }))
     .then((user) => {
       const userData = user.toObject();
       delete userData.password;
@@ -64,11 +64,11 @@ const createUser = (req, res) => {
 
 const updateCurrentUser = (req, res) => {
   const { _id } = req.user;
-  const { name, avatar } = req.body;
+  const { name, avatarUrl } = req.body;
 
   User.findByIdAndUpdate(
     _id,
-    { name, avatar },
+    { name, avatarUrl },
     { new: true, runValidators: true }
   )
     .orFail()
